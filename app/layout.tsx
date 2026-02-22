@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 
-const AppFont = Roboto({subsets:["latin"]})
+const AppFont = Roboto({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Educations AI Video Generator",
