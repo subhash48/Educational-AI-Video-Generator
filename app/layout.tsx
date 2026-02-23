@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from '@clerk/nextjs'
 import { Roboto } from "next/font/google";
 import "./globals.css";
+import Provider from "./provider";
 
-const AppFont = Roboto({subsets:["latin"]})
+const AppFont = Roboto({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Educations AI Video Generator",
@@ -15,12 +17,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={AppFont.className}
-      >
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en">
+        <body
+          className={AppFont.className}
+        >
+          <Provider>
+            {children}
+          </Provider>
+          
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
