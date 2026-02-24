@@ -8,8 +8,8 @@ import { useState } from "react";
 
 function Provider({ children }: { children: React.ReactNode }) {
 
-    const [UserDetail, setUserDetail]=useState(null);
-    
+    const [UserDetail, setUserDetail] = useState(null);
+
     useEffect(() => {
         CreateNewUser();
     }, [])
@@ -23,8 +23,10 @@ function Provider({ children }: { children: React.ReactNode }) {
 
     return (
         <div>
-            <UserDetailContext.Provider value={{UserDetail, setUserDetail}}>
-           {children}
+            <UserDetailContext.Provider value={{ UserDetail, setUserDetail }}>
+                <div className="max-w-7xl mx-auto">
+                    {children}
+                </div>
             </UserDetailContext.Provider>
         </div>
     )
