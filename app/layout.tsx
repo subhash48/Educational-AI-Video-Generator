@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from '@clerk/nextjs'
 import { Roboto } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 import Provider from "./provider";
 
@@ -24,7 +25,9 @@ export default function RootLayout({
         >
           <Provider>
             {children}
+            <Toaster position="top-center" richColors />
           </Provider>
+         
           
         </body>
       </html>

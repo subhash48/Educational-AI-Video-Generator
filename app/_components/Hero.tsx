@@ -1,5 +1,9 @@
-import React from 'react'
-import { Send } from 'lucide-react'
+'use client'
+
+import React, { useState } from 'react'
+import { Loader2, Send } from 'lucide-react'
+import { toast } from 'sonner'
+
 //For Search bar
 import {
     InputGroup,
@@ -17,9 +21,43 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { QUICK_VIDEO_SUGGESTIONS } from '@/data/constant'
-
+import axios from 'axios'
+import { SignInButton, useUser } from '@clerk/nextjs'
 
 function Hero() {
+
+    const [userInput, setUserInput] = useState('');
+    const [type, setType] = useState('full-course');
+    const [loading, setLoading] = useState(false);
+
+    const { user } = useUser();
+
+
+    const GenerateCourseLayout = async () => {
+        const toastId = toast.loading('Generating your course layout...')
+        const courseId = await crypto.randomUUID();
+        try {
+            setLoading(true)
+            const result = await axios.post('/api/generate-course-layout', {
+                userInput,
+                type,
+                courseId: courseId
+            });
+            console.log(result.data);
+            setLoading(false);
+            toast.success('Course Layout Gnerated Successfully!',
+                { id: toastId });
+            
+            //navigating to course pages
+            
+
+        }
+        catch (e) {
+            setLoading(false);
+            toast.error('Something went wrong. Please try again.', { id: toastId })
+        }
+    }
+
     return (
         <div className='flex items-center flex-col mt-20'>
             <div>
@@ -34,6 +72,8 @@ function Hero() {
                         min-h-24 w-full resize-none rounded-xl 
                         bg-white px-3 py-2.5 text-base transition-[color,box-shadow] outline-none md:text-sm"
                         placeholder="Autoresize textarea..."
+                        value={userInput}
+                        onChange={(e) => setUserInput(e.target.value)}
                     />
                     <InputGroupAddon align="block-end">
                         <Select>
@@ -47,16 +87,24 @@ function Hero() {
                                 </SelectGroup>
                             </SelectContent>
                         </Select>
-                        <InputGroupButton className="ml-auto" size="icon-sm" variant="default">
-                            <Send />
-                        </InputGroupButton>
+                        {user ?
+                            <InputGroupButton className="ml-auto" size="icon-sm" variant="default"
+                                onClick={GenerateCourseLayout}
+                                disabled={loading}>
+                                {loading ? <Loader2 className='animaate-spin' /> : <Send />}
+                            </InputGroupButton>
+                            : <SignInButton mode='modal'>
+                                <InputGroupButton className="ml-auto" size="icon-sm" variant="default">
+                                    <Send />
+                                </InputGroupButton>
+                            </SignInButton>}
                     </InputGroupAddon>
                 </InputGroup>
             </div>
             <div className='flex gap-5 mt-5 max-w-3xl flex-wrap justify-center z-10'>
-                {QUICK_VIDEO_SUGGESTIONS.map((suggestion, index)=>(
-                    <h2 key={index} className='border rounded-2xl px-2 p-1 text-sm bg-white'>{suggestion.title}</h2>
-                
+                {QUICK_VIDEO_SUGGESTIONS.map((suggestion, index) => (
+                    <h2 key={index} onClick={() => setUserInput(suggestion?.prompt)} className='border rounded-2xl cursor-pointer px-2 p-1 text-sm bg-white'>{suggestion.title}</h2>
+
                 ))}
             </div>
         </div>
