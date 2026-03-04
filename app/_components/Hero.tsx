@@ -4,6 +4,8 @@ import React, { useState } from 'react'
 import { Loader2, Send } from 'lucide-react'
 import { toast } from 'sonner'
 
+
+
 //For Search bar
 import {
     InputGroup,
@@ -23,6 +25,7 @@ import {
 import { QUICK_VIDEO_SUGGESTIONS } from '@/data/constant'
 import axios from 'axios'
 import { SignInButton, useUser } from '@clerk/nextjs'
+import { useRouter } from "next/navigation";
 
 function Hero() {
 
@@ -31,7 +34,7 @@ function Hero() {
     const [loading, setLoading] = useState(false);
 
     const { user } = useUser();
-
+    const router = useRouter();
 
     const GenerateCourseLayout = async () => {
         const toastId = toast.loading('Generating your course layout...')
@@ -47,9 +50,9 @@ function Hero() {
             setLoading(false);
             toast.success('Course Layout Gnerated Successfully!',
                 { id: toastId });
-            
+
             //navigating to course pages
-            
+            router.push("/course/" + courseId);
 
         }
         catch (e) {

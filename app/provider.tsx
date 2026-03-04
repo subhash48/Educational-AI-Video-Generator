@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import axios from "axios";
 import { UserDetailContext } from "@/context/UserDetailContext";
 import { useState } from "react";
+import Header from "./_components/Header";
 
 function Provider({ children }: { children: React.ReactNode }) {
 
@@ -25,6 +26,7 @@ function Provider({ children }: { children: React.ReactNode }) {
         <div>
             <UserDetailContext.Provider value={{ UserDetail, setUserDetail }}>
                 <div className="max-w-7xl mx-auto">
+                    <Header />
                     {children}
                 </div>
             </UserDetailContext.Provider>
