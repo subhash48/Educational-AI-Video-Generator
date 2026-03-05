@@ -5,7 +5,9 @@ export type Course = {
     createdAt: string;
     id: number;
     courseLayout: courseLayout;
+    chapterContentSlides:  chapterContentSlide[]
 }
+
 
 export type courseLayout = {
     courseId: string,
@@ -21,4 +23,17 @@ export type Chapter = {
     chapterTitle: string,
     subContent: string[]
 
+}
+
+export type chapterContentSlide = {
+    id: number;
+    courseId: string;
+    chapterId: string;
+    slideId: string;
+    sildeIndex: number;
+    narrations: {
+        fullText: string;
+    };
+    html: string;
+    revelData: string[];
 }
